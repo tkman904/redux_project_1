@@ -1,7 +1,8 @@
-import {FETCH_RECIPE_LIST, FETCH_RECIPE_DETAIL} from "./types";
+import {FETCH_RECIPE_LIST, FETCH_RECIPE_DETAIL, FETCH_RECIPE_FIND} from "./types";
 // 서버 연동
 import axios from 'axios';
 
+// 리스트
 export const fetchRecipeList = (page) => dispatch => {
     axios.get(`http://localhost/recipe/list_react/${page}`)
         .then(response => {
@@ -13,6 +14,8 @@ export const fetchRecipeList = (page) => dispatch => {
             dispatch(action)
         })
 }
+
+// 상세보기
 export const fetchRecipeDetail = (no) => async dispatch => {
     console.log("no=" + no);
     try {
@@ -28,4 +31,16 @@ export const fetchRecipeDetail = (no) => async dispatch => {
         console.log(error)
     }
 
+}
+
+// 검색
+export const fetchRecipeFind = (page, fd) => dispatch => {
+    axios.get(`http://localhost:3355/recipe/find?page=${page}&fd=${fd}`)
+        .then(response => {
+            const action = {
+                type: FETCH_RECIPE_FIND,
+                payload: response.data
+            }
+            dispatch(action)
+        })
 }
